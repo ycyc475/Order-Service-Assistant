@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>行动闭环型客服与工单 Agent 工作台</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>行动闭环型客服与工单 Agent</h1>
+      <p class="subtitle">L0 只读放行 · L1 幂等自动落库 · L2 HITL 人工审批 · 全链路脱敏审计</p>
+    </div>
+    <div class="topbar-actions">
+      <span id="llmModeBadge" class="mode-badge">引擎：待检测</span>
+      <button id="btnSeed" class="btn secondary">预置演示订单 (Dev Seed)</button>
+      <span id="seedStatus" class="hint"></span>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- 视图 A：终端用户客服对话端 -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>视图 A：终端用户客服对话端</h2>
+        <div class="inline-controls">
+          <label>用户身份
+            <select id="userActorSelect">
+              <option value="user-demo-1">user-demo-1（本人）</option>
+              <option value="user-demo-2">user-demo-2（他人防越权验证）</option>
+            </select>
+          </label>
+          <span id="activeTicketBadge" class="badge">暂无工单</span>
+          <button id="btnNewSession" class="btn secondary">新建会话</button>
+        </div>
+      </div>
+
+      <div class="quick-prompts">
+        <button class="chip" data-msg="查询订单 ORD-DEMO-L1 详情">L0 查订单 ORD-DEMO-L1</button>
+        <button class="chip" data-msg="查询订单 ORD-DEMO-SHIP 物流">L0 查物流 ORD-DEMO-SHIP</button>
+        <button class="chip" data-msg="给订单 ORD-DEMO-L1 退款 30 元">L1 小额退款 30 元</button>
+        <button class="chip" data-msg="给订单 ORD-DEMO-L2 退款 150 元">L2 大额退款 150 元 (HITL)</button>
+        <button class="chip" data-msg="给订单 ORD-DEMO-SHIP 催单">L1 物流催单</button>
+        <button class="chip" data-msg="查询订单 ORD-DEMO-OTHER 详情">越权防枚举验证</button>
+        <button class="chip" data-msg="不解决我要打 12315 市场监管举报">高危客诉转人工</button>
+      </div>
+
+      <div id="chatLog" class="chat-log"></div>
+
+      <div class="ticket-actions" id="ticketActions">
+        <button id="btnCancelTicket" class="btn warn" disabled title="仅 OPEN / IN_PROGRESS / WAITING_USER / PENDING_APPROVAL 状态可主动撤单（审批中撤单会同步作废审批单并解冻金额）">主动撤单</button>
+        <button id="btnConfirmOk" class="btn success" disabled title="仅 RESOLVED 状态可用：确认问题已解决并归档为 CLOSED">确认已解决 (CLOSED)</button>
+        <button id="btnConfirmDispute" class="btn secondary" disabled title="仅 RESOLVED 状态可用：48h 内提出异议退回 IN_PROGRESS">提出异议 (退回处理)</button>
+      </div>
+
+      <form id="chatForm" class="chat-form">
+        <input id="chatInput" type="text" placeholder="输入售后诉求，如：给订单 ORD-DEMO-L2 退款 150 元" required />
+        <button type="submit" class="btn primary">发送</button>
+      </form>
+    </section>
+
+    <!-- 视图 B：人工审批与接管工单台 -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>视图 B：人工审批与接管工单台</h2>
+        <div class="inline-controls">
+          <label>运营身份
+            <select id="operatorActorSelect">
+              <option value="op-demo-1|SUPERVISOR">op-demo-1 (SUPERVISOR)</option>
+              <option value="op-demo-2|APPROVER">op-demo-2 (APPROVER)</option>
+              <option value="user-demo-1|APPROVER">user-demo-1 (自提自批 403 验证)</option>
+            </select>
+          </label>
+          <button id="btnRefreshOp" class="btn secondary">刷新队列</button>
+        </div>
+      </div>
+
+      <div class="subpanel">
+        <h3>待审批 L2 高风险队列 (PENDING_APPROVAL)</h3>
+        <div id="approvalsList" class="card-list">暂无待审批单</div>
+      </div>
+
+      <div class="subpanel">
+        <h3>人工接管队列 (ESCALATED)</h3>
+        <div id="escalatedList" class="card-list">暂无人工接管工单</div>
+      </div>
+
+      <div class="subpanel">
+        <div class="audit-header">
+          <h3>全链路脱敏审计时间线</h3>
+          <div class="inline-controls">
+            <input id="auditTicketInput" type="text" placeholder="输入工单号如 TKT-..." />
+            <button id="btnLoadAudit" class="btn secondary">查看审计</button>
+          </div>
+        </div>
+        <div id="auditTimeline" class="audit-list">输入工单号或在上方列表点击查看审计日志</div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

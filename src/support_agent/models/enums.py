@@ -1,0 +1,91 @@
+"""Domain enumerations matching SPEC.md contracts."""
+
+from enum import StrEnum
+
+
+class TicketStatus(StrEnum):
+    OPEN = "OPEN"
+    IN_PROGRESS = "IN_PROGRESS"
+    WAITING_USER = "WAITING_USER"
+    PENDING_APPROVAL = "PENDING_APPROVAL"
+    ESCALATED = "ESCALATED"
+    RESOLVED = "RESOLVED"
+    CLOSED = "CLOSED"
+    CANCELLED = "CANCELLED"
+
+
+class ActionType(StrEnum):
+    REFUND = "REFUND"
+    MODIFY_ADDRESS = "MODIFY_ADDRESS"
+    EXPEDITE_LOGISTICS = "EXPEDITE_LOGISTICS"
+    GENERAL_AFTER_SALES = "GENERAL_AFTER_SALES"
+
+
+class OrderStatus(StrEnum):
+    UNSHIPPED = "UNSHIPPED"
+    SHIPPED = "SHIPPED"
+    DELIVERED = "DELIVERED"
+    CANCELLED = "CANCELLED"
+    REFUNDED = "REFUNDED"
+
+
+class ApprovalStatus(StrEnum):
+    PENDING = "PENDING"
+    APPROVED = "APPROVED"
+    REJECTED = "REJECTED"
+    CANCELLED = "CANCELLED"
+    EXPIRED = "EXPIRED"
+    DRIFT_ABORTED = "DRIFT_ABORTED"
+    EXECUTION_FAILED = "EXECUTION_FAILED"
+
+
+class IdempotencyStatus(StrEnum):
+    IN_PROGRESS = "IN_PROGRESS"
+    SUCCEEDED = "SUCCEEDED"
+    FAILED_RETRYABLE = "FAILED_RETRYABLE"
+    FAILED_TERMINAL = "FAILED_TERMINAL"
+    UNKNOWN_OUTCOME = "UNKNOWN_OUTCOME"
+
+
+class RefundExecutionMode(StrEnum):
+    AUTO_L1 = "AUTO_L1"
+    APPROVED_L2 = "APPROVED_L2"
+
+
+class RefundLedgerStatus(StrEnum):
+    PENDING = "PENDING"
+    SUCCEEDED = "SUCCEEDED"
+    FAILED = "FAILED"
+    CANCELLED = "CANCELLED"
+
+
+class MessageSenderType(StrEnum):
+    USER = "USER"
+    AGENT = "AGENT"
+    HUMAN_OPERATOR = "HUMAN_OPERATOR"
+    SYSTEM = "SYSTEM"
+
+
+class ActorType(StrEnum):
+    USER = "USER"
+    AGENT = "AGENT"
+    SYSTEM = "SYSTEM"
+    HUMAN_OPERATOR = "HUMAN_OPERATOR"
+
+
+class RiskLevel(StrEnum):
+    L0 = "L0"
+    L1 = "L1"
+    L2 = "L2"
+    NONE = "NONE"
+
+
+class DecisionResult(StrEnum):
+    ALLOWED = "ALLOWED"
+    DENIED = "DENIED"
+    PENDING_APPROVAL = "PENDING_APPROVAL"
+    EXECUTED = "EXECUTED"
+    REPLAYED = "REPLAYED"
+    DRIFT_ABORTED = "DRIFT_ABORTED"
+    ESCALATED = "ESCALATED"
+    ERROR = "ERROR"
