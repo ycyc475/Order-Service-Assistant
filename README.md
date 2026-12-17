@@ -32,20 +32,20 @@
 
 ```mermaid
 flowchart TD
-    U[用户对话 /chat] --> GI[guardrail_intake<br/>鉴权事实注入 & 高危客诉拦截]
-    GI -->|高危客诉 / 明确转人工| HE[handoff_escalation<br/>结构化交接摘要]
-    GI -->|正常售后| AP[agent_planner<br/>LLM 意图规划与工具路由]
-    AP -->|调用工具| DTE[deterministic_tool_executor<br/>风控分级 / 幂等落库 / 焦点解耦]
-    AP -->|直接回复| RV[response_verifier<br/>否定感知防幻觉输出守卫]
-    DTE -->|L2 待审批| HITL[hitl_approval_gate<br/>LangGraph interrupt 挂起]
-    DTE -->|超时未知 / 转人工| HE
-    DTE -->|L0/L1 完成| AP
-    HITL -->|运营后台 /admin 审批恢复| PAE[post_approval_executor<br/>行锁防状态漂移 & 幂等落库]
-    PAE -->|REJECTED / DRIFT_ABORTED<br/>tools=[] 纯通知模式| AP
-    PAE -->|执行失败| HE
-    PAE -->|执行成功| RV
+    U["用户对话 /chat"] --> GI["guardrail_intake<br/>鉴权事实注入 & 高危客诉拦截"]
+    GI -->|"高危客诉 / 明确转人工"| HE["handoff_escalation<br/>结构化交接摘要"]
+    GI -->|"正常售后"| AP["agent_planner<br/>LLM 意图规划与工具路由"]
+    AP -->|"调用工具"| DTE["deterministic_tool_executor<br/>风控分级 / 幂等落库 / 焦点解耦"]
+    AP -->|"直接回复"| RV["response_verifier<br/>否定感知防幻觉输出守卫"]
+    DTE -->|"L2 待审批"| HITL["hitl_approval_gate<br/>LangGraph interrupt 挂起"]
+    DTE -->|"超时未知 / 转人工"| HE
+    DTE -->|"L0/L1 完成"| AP
+    HITL -->|"运营后台 /admin 审批恢复"| PAE["post_approval_executor<br/>行锁防状态漂移 & 幂等落库"]
+    PAE -->|"REJECTED / DRIFT_ABORTED<br/>禁用工具 · 纯通知模式"| AP
+    PAE -->|"执行失败"| HE
+    PAE -->|"执行成功"| RV
     HE --> RV
-    RV --> OUT[持久化消息 & 返回用户]
+    RV --> OUT["持久化消息 & 返回用户"]
 ```
 
 ---
